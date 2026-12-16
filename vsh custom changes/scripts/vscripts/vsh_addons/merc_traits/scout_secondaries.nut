@@ -68,7 +68,6 @@ characterTraitsClasses.push(class extends CharacterTrait
         // The NetProps.SetPropInt(player, "m_iAmmo.002", 144) lines above stopped working after the
         // December 2026 TF2 update (scripts can no longer write m_iAmmo). Regenerate fills reserve ammo
         // up to the new max from "maxammo secondary increased", so 36 x 4.0 = 144.
-        // The PBPP still stops at 36 here, so it gets an extra refill below.
         if (WeaponIs(weapon_secondary, "pistol") || WeaponIs(weapon_secondary, "winger") || WeaponIs(weapon_secondary, "pbpp"))
         {
          RunWithDelay2(this, 1.0, function() //Give the game a second to process.
