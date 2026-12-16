@@ -1,0 +1,28 @@
+name: Post release to Discord
+on:
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send embed
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          NAME: ${{ github.event.release.name || github.event.release.tag_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
+          URL: ${{ github.event.release.html_url }}
+          REPO: ${{ github.repository }}
+        run: |
+          # Discord embed descriptions max out at 4096 chars
+          DESC=$(printf '%s' "$BODY" | head -c 3900)
+          [ ${#BODY} -gt 3900 ] && DESC="$DESC"$'\n\n…[full notes on GitHub]'
+          jq -n --arg t "$REPO $NAME" --arg u "$URL" --arg d "$DESC" --arg tag "$TAG" '{
+            embeds: [{
+              title: $t, url: $u, description: $d, color: 5814783,
+              footer: { text: ("Tag: " + $tag) },
+              timestamp: (now | todate)
+            }]
+          }' | curl -sf -H "Content-Type: application/json" -d @- "$WEBHOOK"
