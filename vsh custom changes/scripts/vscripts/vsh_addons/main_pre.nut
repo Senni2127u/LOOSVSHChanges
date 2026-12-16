@@ -10,8 +10,13 @@ this.Include <- function(path)
 
 	switch (path)
 	{
-        case "give_tf_weapon/GetWeapon().nut":
-        case "give_tf_weapon/GetWeaponTable().nut":
+		case "give_tf_weapon/_util.nut":
+		case "give_tf_weapon/SwitchToBest().nut":
+		case "give_tf_weapon/GiveWeapon().nut":
+		case "give_tf_weapon/GetWeapon().nut":
+		case "give_tf_weapon/GetWeaponTable().nut": //All of these are the result of fixing a bad patch from Valve on December 16th, 2026.
+
+
 		case "__lizardlib/weapons.nut":
 		case "__lizardlib/game_events.nut":
 		case "__lizardlib/character_trait.nut":
