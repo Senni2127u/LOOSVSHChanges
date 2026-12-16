@@ -59,11 +59,6 @@ characterTraitsClasses.push(class extends CharacterTrait
             // Delfite: To compensate for the staggering crit damage, we'll make the cleaver take longer to recharge.
 			// printl("Guillotine stats applied.")
         }
-        // Delfite: So, it turns out this function is broken for the PBPP.
-        // Why `player.Regenerate` is hard-coded to only restore 36 reserve ammo to
-        // the PBPP SPECIFICALLY... Is beyond my mortal comprehension.
-        // Truly amazing what you've managed to do here Valve!
-        // player.Regenerate(true)
 
         // The NetProps.SetPropInt(player, "m_iAmmo.002", 144) lines above stopped working after the
         // December 2026 TF2 update (scripts can no longer write m_iAmmo). Regenerate fills reserve ammo
