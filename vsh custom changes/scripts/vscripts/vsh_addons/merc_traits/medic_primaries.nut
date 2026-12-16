@@ -13,6 +13,10 @@ characterTraitsClasses.push(class extends CharacterTrait
     {
         weapon_primary = player.GetWeaponBySlot(TF_WEAPONSLOTS.PRIMARY);
 
+        // No valid primary (e.g. weapons not equipped yet on forced respawn): bail out instead of erroring.
+        if (weapon_primary == null || !weapon_primary.IsValid())
+            return;
+
         if (!WeaponIs(weapon_primary, "crusaders_crossbow"))
         {
             // Delfite: Only god knows why, but the "projectile speed increased" attribute doesn't work on Syringe Guns. Damn you Valve!
