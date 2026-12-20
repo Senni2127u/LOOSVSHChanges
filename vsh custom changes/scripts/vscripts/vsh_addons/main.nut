@@ -19,8 +19,6 @@ IncludeScript("vsh_addons/merc_traits/soldier_base_jumper.nut")
 // Pyro Scripts
 IncludeScript("vsh_addons/merc_traits/pyro_primaries.nut")
 IncludeScript("vsh_addons/merc_traits/pyro_secondaries.nut")
-IncludeScript("vsh_addons/merc_traits/pyro-axtinguisher_hp_refresh.nut")
-IncludeScript("vsh_addons/merc_traits/pyro_manmelter_accumulation.nut")
 IncludeScript("vsh_addons/merc_traits/pyro_melees.nut")
 
 // Demoman Scripts
