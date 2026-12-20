@@ -68,10 +68,10 @@ function OnGameEvent_player_healed(params)
 {
     if (IsNotValidRound())
         return;
-    local patient = PlayerInstanceFromIndex(params.patient);
+    local patient = GetPlayerFromUserID(params.patient);
     if (!IsValidPlayer(patient))
         return;
-    local healer = PlayerInstanceFromIndex(params.healer);
+    local healer = GetPlayerFromUserID(params.healer);
     if (!IsValidPlayer(healer))
         return;
     FireListeners("player_healed", healer, patient, params);
