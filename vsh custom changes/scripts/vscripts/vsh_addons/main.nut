@@ -69,6 +69,7 @@ IncludeScript("vsh_addons/miscellaneous/developers.nut")
 
 
 // IncludeScript("vsh_addons/merc_traits/soldier_haste.nut") // Delfite: Load this script last so we don't overwrite attributes already applied to weapons.
+  
 //Uncomment below line to make sure changes are being loaded.
 
 //printl("Main script loaded");
