@@ -3,11 +3,30 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      # "release" events can't be filtered by branch, so check that the tagged commit is on main
+      - name: Check release is on main
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          STATUS=$(gh api "repos/$REPO/compare/main...$TAG" --jq .status)
+          echo "$TAG compared to main: $STATUS"
+          case "$STATUS" in
+            identical|behind) echo "on_main=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::notice::$TAG is not on main, skipping Discord post" ;;
+          esac
+
       - name: Send embed
+        if: steps.check.outputs.on_main == 'true'
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           NAME: ${{ github.event.release.name || github.event.release.tag_name }}
