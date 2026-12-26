@@ -15,7 +15,7 @@ this.Include <- function(path)
 		case "give_tf_weapon/GiveWeapon().nut":
 		case "give_tf_weapon/GetWeapon().nut":
 		case "give_tf_weapon/GetWeaponTable().nut": 
-		case "/mercs/voice_lines/single_class/heavy_lowammo.nut": //All of these are the result of fixing a bad patch from Valve on December 16th, 2026.
+		case "/mercs/voice_lines/single_class/heavy_lowammo.nut": //All of these are the result of fixing a bad patch from Valve on December 16th, 2026, If Valve would stop breaking shit the community has to then fix, that'd be nice.
 
 
 		case "__lizardlib/weapons.nut":
