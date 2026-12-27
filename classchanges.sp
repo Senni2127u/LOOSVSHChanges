@@ -488,7 +488,7 @@ void BuildChangeEntries()
 
     AddEntry(TFClass_DemoMan, "B.A.S.E. Jumper", Slot_Secondary);
     AddLine("Max health on wearer increased by 25.");
-    AddLine("Blast jump resistance on wearer increased by 60%.");
+    AddLine("Blast jump resistance on wearer increased by 25%.");
 
     AddEntry(TFClass_DemoMan, "Stickybomb Launcher", Slot_Secondary);
     AddLine("Projectile speed increased by 20%.");
