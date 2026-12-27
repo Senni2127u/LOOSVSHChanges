@@ -21,6 +21,7 @@ this.Include <- function(path)
 		case "__lizardlib/weapons.nut":
 		case "__lizardlib/game_events.nut":
 		case "__lizardlib/character_trait.nut":
+		case "__gamemode/boss_queue.nut":
 		case "/bosses/saxton_hale/abilities/saxton_punch.nut": //Extender fix.
 		case "/bosses/saxton_hale/abilities/sweeping_charge.nut": //Extender fix.
 		case "/mercs/merc_traits/single_class/demo_boots.nut":
