@@ -11,7 +11,7 @@ characterTraitsClasses.push(class extends CharacterTrait
         if (WeaponIs(weapon, "base_jumper_demoman"))
         {
             	weapon.AddAttribute("max health additive bonus", 25, -1)
-				weapon.AddAttribute("rocket jump damage reduction", 0.40, -1)
+				weapon.AddAttribute("rocket jump damage reduction", 0.25, -1)
                 player.Regenerate(true)
         }
     }
