@@ -1,73 +1,46 @@
-//Copyright: Delfite (I don't care if you use this code. Open source stuff quite literally runs the world.)
-
-// How long the Dalokohs Bar / Fishcake max health bonus lasts, in seconds (TF2's default is 30).
-// Use -1 to make it last until death.
-::DALOKOHS_BUFF_DURATION <- 60.0;
+//Copyright: Delfite
 
 characterTraitsClasses.push(class extends CharacterTrait
 {
-	weapon_secondary = null;
+    weapon_melee = null;
 
-	function CanApply()
-	{
-		return player.GetPlayerClass() == TF_CLASS_HEAVYWEAPONS
-	}
-
-	function OnApply()
-	{
-		weapon_secondary = player.GetWeaponBySlot(TF_WEAPONSLOTS.SECONDARY);
-
-
-		if (WeaponIs(weapon_secondary, "shotgun"))
-		{
-			weapon_secondary.AddAttribute("damage bonus", 1.40, -1);
-			weapon_secondary.AddAttribute("weapon spread bonus", 0.7, -1);
-			weapon_secondary.AddAttribute("reload time decreased", 0.85, -1);
-		}
-		if (WeaponIs(weapon_secondary, "family_business"))
-		{
-			weapon_secondary.AddAttribute("weapon spread bonus", 0.7, -1);
-			weapon_secondary.AddAttribute("damage penalty", 1.0, -1);
-		}
-		if (WeaponIs(weapon_secondary, "panic_attack"))
-		{
-			weapon_secondary.AddAttribute("weapon spread bonus", 0.6, -1);
-			weapon_secondary.AddAttribute("damage penalty", 1.0, -1);
-		}
-		if (WeaponIs(weapon_secondary, "sandvich"))
-		{
-			// Delfite: Small Medkits: 60 health -> 90 health
-			// Delfite: Medium Medkits: 150 health -> 225 health
-			weapon_secondary.AddAttribute("health from packs increased", 1.50, -1);
-		}
-		if (WeaponIs(weapon_secondary, "buffalo_steak_sandvich"))
-		{
-			weapon_secondary.AddAttribute("energy buff dmg taken multiplier", 1.0, -1);
-		}
-		// if (weapon_secondaryIs(weapon_secondary, "second_banana"))
-		// {
-
-		// }
-		player.Regenerate(true)
-	}
-
-	// Each bite of the bar makes TF2 add "hidden maxhealth non buffed" 50 to the player for a fixed 30 seconds.
-	// We replace it with our own duration. The extra 0.01 is rounded away by the game, but tells our
-	// version apart from TF2's, so every new bite is noticed once and the timer isn't refreshed for free.
-	function OnTickAlive(timeDelta)
-	{
-		local bonus = player.GetCustomAttribute("hidden maxhealth non buffed", 0);
-		if (bonus > 49.995 && bonus < 50.005)
-			player.AddCustomAttribute("hidden maxhealth non buffed", 50.01, DALOKOHS_BUFF_DURATION);
-	}
-
-	function OnDiscard()
+    function CanApply()
     {
-        if (weapon_secondary && weapon_secondary.IsValid())
+        return player.GetPlayerClass() == TF_CLASS_MEDIC;
+    }
+
+    function OnApply()
+    {
+        weapon_melee = player.GetWeaponBySlot(TF_WEAPONSLOTS.MELEE);
+
+		if (WeaponIs(weapon_melee, "amputator"))
+		{
+			weapon_melee.AddAttribute("provide on active", 1, -1)
+			// Delfite: Tragically, for reasons beyond my understanding,
+			// Delfite: the "health regen" attribute REQUIRES "provide on active"
+			// Delfite: be set to 1 in order to function.
+			weapon_melee.AddAttribute("health regen", 6, -1)
+			// Delfite: Regen: 3 -> 6
+			// weapon_melee.AddAttribute("active health regen", 10, -1)
+			// Delfite: Unused attribute that overheals with no limit.
+			// Delfite: Not recommended for use in VSH, or anywhere really.
+			// weapon_melee.AddAttribute("weapon spread bonus", 0.0, -1)
+		}
+        player.Regenerate(true)
+    }
+
+    function OnDiscard()
+    {
+        if (weapon_melee && weapon_melee.IsValid())
         {
-            weapon_secondary.RemoveAttribute("health from packs increased");
-            weapon_secondary.RemoveAttribute("energy buff dmg taken multiplier");
-            weapon_secondary.RemoveAttribute("damage penalty");
+            weapon_melee.RemoveAttribute("Projectile speed increased")
+            weapon_melee.RemoveAttribute("move speed bonus resource level");
+            weapon_melee.RemoveAttribute("move speed bonus");
+            weapon_melee.RemoveAttribute("damage bonus");
+            weapon_melee.RemoveAttribute("damage penalty");
+            weapon_melee.RemoveAttribute("fire rate bonus");
+            weapon_melee.RemoveAttribute("heal on hit for rapidfire");
+            weapon_melee.RemoveAttribute("clip size penalty");
         }
     }
 });
