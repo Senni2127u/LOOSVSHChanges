@@ -1,5 +1,8 @@
 //Copyright: Delfite (I don't care if you use this code. Open source stuff quite literally runs the world.)
 
+// How long the Dalokohs Bar / Fishcake max health bonus lasts, in seconds (TF2's default is 30).
+// Use -1 to make it last until death.
+::DALOKOHS_BUFF_DURATION <- 60.0;
 
 characterTraitsClasses.push(class extends CharacterTrait
 {
@@ -37,13 +40,6 @@ characterTraitsClasses.push(class extends CharacterTrait
 			// Delfite: Medium Medkits: 150 health -> 225 health
 			weapon_secondary.AddAttribute("health from packs increased", 1.50, -1);
 		}
-		//if (WeaponIs(weapon_secondary, "dalokohs_bar"))
-		//{
-			//weapon_secondary.AddAttribute("lunchbox adds maxhealth bonus", 0, -1); //Commented out due to issues with implementation, revisit at a later date. - Senni
-			//weapon_secondary.AddAttribute("lunchbox healing decreased", 0.44, -1);
-			//weapon_secondary.AddAttribute("charge recharge rate increased", 2, -1);
-			//weapon_secondary.AddAttribute("max health additive bonus", 50, -1);
-		//}
 		if (WeaponIs(weapon_secondary, "buffalo_steak_sandvich"))
 		{
 			weapon_secondary.AddAttribute("energy buff dmg taken multiplier", 1.0, -1);
@@ -55,17 +51,24 @@ characterTraitsClasses.push(class extends CharacterTrait
 		player.Regenerate(true)
 	}
 
+	// Each bite of the bar makes TF2 add "hidden maxhealth non buffed" 50 to the player for a fixed 30 seconds.
+	// We replace it with our own duration. The extra 0.01 is rounded away by the game, but tells our
+	// version apart from TF2's, so every new bite is noticed once and the timer isn't refreshed for free.
+	function OnTickAlive(timeDelta)
+	{
+		local bonus = player.GetCustomAttribute("hidden maxhealth non buffed", 0);
+		if (bonus > 49.995 && bonus < 50.005)
+			player.AddCustomAttribute("hidden maxhealth non buffed", 50.01, DALOKOHS_BUFF_DURATION);
+	}
+
 	function OnDiscard()
     {
         if (weapon_secondary && weapon_secondary.IsValid())
         {
             weapon_secondary.RemoveAttribute("health from packs increased");
-            weapon_secondary.RemoveAttribute("lunchbox adds maxhealth bonus");
-            weapon_secondary.RemoveAttribute("lunchbox healing decreased");
-            weapon_secondary.RemoveAttribute("charge recharge rate increased");
-            weapon_secondary.RemoveAttribute("max health additive bonus");
             weapon_secondary.RemoveAttribute("energy buff dmg taken multiplier");
             weapon_secondary.RemoveAttribute("damage penalty");
         }
     }
 });
+
