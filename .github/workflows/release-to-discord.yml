@@ -1,7 +1,8 @@
 name: Post release to Discord
 on:
   release:
-    types: [published]
+    # "released" skips pre-releases, but still fires if one is later promoted to a full release
+    types: [released]
 
 permissions:
   contents: read
@@ -25,8 +26,25 @@ jobs:
             *) echo "::notice::$TAG is not on main, skipping Discord post" ;;
           esac
 
-      - name: Send embed
+      # Full releases can still be published without the "Latest" label, so check for it
+      - name: Check release is Latest
+        id: latest
         if: steps.check.outputs.on_main == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          LATEST=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
+          echo "Latest release is $LATEST, this release is $TAG"
+          if [ "$LATEST" = "$TAG" ]; then
+            echo "is_latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$TAG is not the Latest release, skipping Discord post"
+          fi
+
+      - name: Send embed
+        if: steps.latest.outputs.is_latest == 'true'
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           NAME: ${{ github.event.release.name || github.event.release.tag_name }}
