@@ -6,7 +6,7 @@
 #include <tf2>
 #include <tf2_stocks>
 
-#define PLUGIN_VERSION  "2.2"
+#define PLUGIN_VERSION  "2.3"
 #define MAX_LINE_LEN    96
 #define MAX_WEAPON_NAME 64
 
@@ -695,6 +695,9 @@ void BuildChangeEntries()
     AddLine("Perfectly accurate.");
     AddLine("Removed 20% fire rate penalty.");
 
+    AddEntry(TFClass_Spy, "Big Earner");
+    AddLine("Speed bonus on backstab is a 33% speed increase");
+    
     // ===================== MULTI-CLASS SHARED ITEMS =====================
     // "Shotgun" resolves to the same item defindex across the classes that carry it,
     // so one AddEntry per class using the same weapon name is enough.
@@ -891,6 +894,7 @@ void ApplyDefindexOverrides()
     SetWeaponDef("Ambassador", 61, TFClass_Spy);
     SetWeaponDef("Diamondback", 525, TFClass_Spy);
     SetWeaponDef("Enforcer", 460, TFClass_Spy);
+    SetWeaponDef("Big Earner", 461, TFClass_Spy);
 
     // Multi-class - Shotgun's defindex genuinely differs per class in the schema
     int shotgunIds[] = { 9, 10, 11, 12, 199, 1141, 15003, 15016, 15044, 15047, 15085, 15109, 15132, 15133, 15152 };
