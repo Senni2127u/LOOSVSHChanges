@@ -1,47 +1,54 @@
 //"This is a mousekatool thing that will help us later."
 
-// sparkle:  gets the sparkle effect and bonus weapon attributes on spawn.
+// Unusual effect ids. Any cosmetic unusual id works here.
+local COMMUNITY_SPARKLE = 4;
+local SUNBEAMS = 17;
+
+// effect:   unusual effect worn on the head, comes with the bonus weapon attributes. null = neither.
 // haleAttr: attribute added to Hale's fists when this person is Hale.
 local developers = {
-    ["[U:1:381254366]"]  = { sparkle = true,  haleAttr = "turn to gold" },       // Senni
-    ["[U:1:61845546]"]   = { sparkle = true,  haleAttr = "turn to gold" },       // LizardOfOz
-    ["[U:1:1144504997]"] = { sparkle = true,  haleAttr = "turn to gold" },       // Lanko
-    ["[U:1:346103890]"]  = { sparkle = false, haleAttr = "ragdolls become ash" } // Delfite
+    ["[U:1:381254366]"]  = { effect = SUNBEAMS,          haleAttr = "turn to gold" },       // Senni
+    ["[U:1:61845546]"]   = { effect = COMMUNITY_SPARKLE, haleAttr = "turn to gold" },       // LizardOfOz
+    ["[U:1:1144504997]"] = { effect = COMMUNITY_SPARKLE, haleAttr = "turn to gold" },       // Lanko
+    ["[U:1:346103890]"]  = { effect = null,              haleAttr = "ragdolls become ash" } // Delfite
 };
-local playerParticles = {};
+local playerEffects = {};
 
-// These are local so they still resolve when called from another scope (e.g. the weapon code).
 local GetDeveloper = function(player)
 {
     local steamid = NetProps.GetPropString(player, "m_szNetworkIDString");
     return steamid in developers ? developers[steamid] : null;
 };
 
-local RemoveSparkle = function(player)
+local RemoveEffect = function(player)
 {
     local idx = player.entindex();
-    if (!(idx in playerParticles))
+    if (!(idx in playerEffects))
         return;
 
-    if (playerParticles[idx].IsValid())
-        playerParticles[idx].Destroy();
-    delete playerParticles[idx];
+    if (playerEffects[idx].IsValid())
+        playerEffects[idx].Destroy();
+    delete playerEffects[idx];
 };
 
-local GiveSparkle = function(player)
+local GiveEffect = function(player, effect)
 {
-    RemoveSparkle(player);
+    RemoveEffect(player);
 
-    local particle = SpawnEntityFromTable("info_particle_system",
-    {
-        origin = player.GetOrigin(),
-        effect_name = "community_sparkle",
-        start_active = true
-    });
-    particle.AcceptInput("SetParent", "!activator", player, null);
-    particle.AcceptInput("SetParentAttachment", "head", null, null);
+    local useHat = effect != COMMUNITY_SPARKLE;
 
-    playerParticles[player.entindex()] <- particle;
+    local wearable = SpawnEntityFromTable("tf_wearable", { rendermode = 1, renderamt = 0 }); // Fully transparent.
+    wearable.SetModelSimple(useHat ? "models/player/items/demo/crown.mdl" : "models/empty.mdl");
+    NetProps.SetPropBool(wearable, "m_bValidatedAttachedEntity", true);
+    NetProps.SetPropBool(wearable, "m_AttributeManager.m_Item.m_bInitialized", true);
+    NetProps.SetPropInt(wearable, "m_fEffects", useHat ? 17 : 16); // 1 = bone merge, 16 = no shadow.
+    wearable.SetOwner(player);
+    wearable.AddAttribute("attach particle effect", effect, -1);
+    wearable.AcceptInput("SetParent", "!activator", player, null);
+    if (!useHat)
+        wearable.AcceptInput("SetParentAttachment", "head", null, null);
+
+    playerEffects[player.entindex()] <- wearable;
 };
 
 local AddAttributes = function(player)
@@ -60,20 +67,20 @@ local AddAttributes = function(player)
 
 AddListener("death", 0, function(attacker, victim, params)
 {
-    RemoveSparkle(victim);
+    RemoveEffect(victim);
 });
 
 AddListener("spawn", 0, function(player, params)
 {
     local dev = GetDeveloper(player);
-    if (!dev || !dev.sparkle)
+    if (!dev || !dev.effect)
         return;
 
     // These players may have joined spectator/been dead before being put on a team.
     if (player.GetTeam() == TEAM_SPECTATOR || !player.IsAlive())
         return;
 
-    GiveSparkle(player);
+    GiveEffect(player, dev.effect);
     AddAttributes(player);
 });
 
@@ -86,6 +93,13 @@ haleFists.func = function(weapon, player)
     oldHaleWeaponFunc(weapon, player);
 
     local dev = GetDeveloper(player);
-    if (dev)
-        weapon.AddAttribute(dev.haleAttr, 1, -1);
+    if (!dev)
+        return;
+
+    weapon.AddAttribute(dev.haleAttr, 1, -1);
+
+    // Becoming Hale removes all wearables (ClearPlayerWearables), including the effect given on spawn.
+    // The fists are given right after that, so put the effect back here.
+    if (dev.effect)
+        GiveEffect(player, dev.effect);
 };
