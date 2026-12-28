@@ -22,18 +22,19 @@ this.Include <- function(path)
 		case "__lizardlib/game_events.nut":
 		case "__lizardlib/character_trait.nut":
 		case "/_gamemode/boss_queue.nut":
-		case "/bosses/saxton_hale/abilities/saxton_punch.nut": //Extender fix.
-		case "/bosses/saxton_hale/abilities/sweeping_charge.nut": //Extender fix.
+		case "/bosses/saxton_hale/abilities/saxton_punch.nut":
+		case "/bosses/saxton_hale/abilities/sweeping_charge.nut": 
 		case "/mercs/merc_traits/single_class/demo_boots.nut":
 		case "/mercs/merc_traits/single_class/demo_shield.nut":
 		case "/mercs/merc_traits/single_class/pyro_powerjack.nut":
 		case "/mercs/merc_traits/single_class/engineer_sentry.nut":
 		case "/mercs/merc_traits/single_class/demo_jumper_ammo.nut":
 		case "/mercs/merc_traits/single_class/medic_resistance.nut":
+		case "/mercs/merc_traits/single_class/spy_backstab.nut": //Has to be loaded prior to Soldier's Market Gardener, it uses the backstab mechanic.
 		// case "/mercs/merc_traits/single_class/soldier_market_gardener.nut":
 		case "/mercs/merc_traits/single_class/heavy_received_knockback.nut":
-		case "/mercs/merc_traits/all_class/melee_buffs.nut": //Wall Climb fix.
-		case "/mercs/voice_lines/all_class/silent_tie.nut": //No stalemate voicelines fix.
+		case "/mercs/merc_traits/all_class/melee_buffs.nut":
+		case "/mercs/voice_lines/all_class/silent_tie.nut":
 
         // Dummy case to catch all of the above, add more if you wish
         // Make sure the dir matches the original path. Ex: "/mercs/..." as opposed to "mercs/..."
